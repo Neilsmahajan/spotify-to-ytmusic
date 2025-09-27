@@ -61,12 +61,11 @@ func main() {
 
 	tracks := fetchAllLikedTracks(client)
 	fmt.Println("Tracks found:", len(tracks))
-	file, _ := os.Create("spotify_liked.json")
-	defer func() {
-		if err := file.Close(); err != nil {
-			log.Fatal(err)
-		}
-	}()
+	file, err := os.Create("spotify_liked.json")
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer file.Close()
 	if err := json.NewEncoder(file).Encode(tracks); err != nil {
 		log.Fatal(err)
 	}
